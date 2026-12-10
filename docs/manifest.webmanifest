@@ -1,0 +1,21 @@
+{
+  "name": "Sistema de Vendas",
+  "short_name": "Vendas",
+  "description": "Estoque, entrada de notas, vendas e relatórios da loja.",
+  "lang": "pt-BR",
+  "start_url": "./index.html#/inicio",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f4f6",
+  "theme_color": "#14532d",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Vender", "url": "./index.html#/vender", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Entrada de nota", "url": "./index.html#/compras/nova", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

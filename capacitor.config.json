@@ -1,0 +1,8 @@
+{
+  "appId": "br.com.sistemavendas.loja",
+  "appName": "Vendas",
+  "webDir": "docs",
+  "android": {
+    "backgroundColor": "#14532d"
+  }
+}

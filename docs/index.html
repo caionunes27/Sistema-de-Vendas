@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14532d">
+  <meta name="description" content="Sistema de vendas simples: estoque, notas de entrada, vendas e relatórios.">
+  <title>Sistema de Vendas</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <!-- Barra do topo -->
+  <header class="topo">
+    <button class="topo-voltar" id="btnVoltar" title="Voltar" aria-label="Voltar">←</button>
+    <h1 id="tituloTela">Sistema de Vendas</h1>
+    <button class="sync-status" id="syncStatus" title="Sincronização"></button>
+  </header>
+
+  <!-- Menu lateral (PC) -->
+  <nav class="menu-lateral" id="menuLateral">
+    <div class="menu-logo">🛒 <span id="menuNomeLoja">Minha Loja</span></div>
+    <a href="#/inicio" data-rota="inicio">🏠 Início</a>
+    <a href="#/vender" data-rota="vender" class="menu-destaque">🛒 Vender</a>
+    <a href="#/compras" data-rota="compras">📥 Entrada de notas</a>
+    <a href="#/estoque" data-rota="estoque">📦 Estoque</a>
+    <a href="#/vendas" data-rota="vendas">🧾 Vendas feitas</a>
+    <a href="#/relatorios" data-rota="relatorios">📊 Relatórios</a>
+    <a href="#/despesas" data-rota="despesas">💸 Despesas</a>
+    <a href="#/historico" data-rota="historico">🕘 Histórico</a>
+    <a href="#/config" data-rota="config">⚙️ Configurações</a>
+  </nav>
+
+  <!-- Conteúdo de cada tela -->
+  <main id="conteudo" tabindex="-1"></main>
+
+  <!-- Menu de baixo (celular) -->
+  <nav class="menu-baixo" id="menuBaixo">
+    <a href="#/inicio" data-rota="inicio"><span>🏠</span>Início</a>
+    <a href="#/vender" data-rota="vender"><span>🛒</span>Vender</a>
+    <a href="#/compras" data-rota="compras"><span>📥</span>Notas</a>
+    <a href="#/estoque" data-rota="estoque"><span>📦</span>Estoque</a>
+    <a href="#/mais" data-rota="mais"><span>☰</span>Mais</a>
+  </nav>
+
+  <div id="toasts" aria-live="polite"></div>
+
+  <!-- Bibliotecas de terceiros (ficam na pasta vendor, funcionam sem internet) -->
+  <script src="vendor/html5-qrcode.min.js"></script>
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="vendor/jspdf.plugin.autotable.min.js"></script>
+  <script src="vendor/JsBarcode.all.min.js"></script>
+  <!-- O Firebase (sincronização) só é carregado se estiver configurado -->
+
+  <!-- Código do sistema -->
+  <script src="js/util.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/taxas.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/nfe.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/scanner.js"></script>
+  <script src="js/tela-inicio.js"></script>
+  <script src="js/tela-vender.js"></script>
+  <script src="js/tela-estoque.js"></script>
+  <script src="js/tela-compras.js"></script>
+  <script src="js/tela-vendas.js"></script>
+  <script src="js/tela-relatorios.js"></script>
+  <script src="js/tela-outras.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
