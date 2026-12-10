@@ -1,0 +1,87 @@
+# ============================================================
+# Gera o aplicativo Android (APK) de graça, nos computadores do GitHub.
+# Roda sozinho toda vez que você sobe uma mudança no repositório
+# (e também pelo botão "Run workflow" na aba Actions).
+# O APK fica em: Releases → "Aplicativo Android" → Vendas.apk
+# ============================================================
+name: Gerar APK do Android
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # necessário para publicar o APK em "Releases"
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+
+      - name: Preparar o Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Preparar o Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Instalar o Capacitor (transforma o site em aplicativo)
+        run: npm install
+
+      - name: Criar o projeto Android
+        run: |
+          npx cap add android
+          node apk/preparar-android.js
+          npx cap sync android
+
+      - name: Número da versão (aumenta a cada atualização)
+        run: |
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/" android/app/build.gradle
+          sed -i "s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
+          grep -n "versionCode\|versionName" android/app/build.gradle
+
+      - name: Compilar
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Assinar o APK
+        env:
+          # Senha da assinatura (a mesma usada para criar apk/assinatura.jks).
+          # Se quiser, troque por um "secret" do GitHub (veja o GUIA.md).
+          SENHA_ASSINATURA: ${{ secrets.SENHA_ASSINATURA || 'sistemavendas' }}
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          echo "Usando $BT"
+          "$BT/zipalign" -p -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk alinhado.apk
+          "$BT/apksigner" sign --ks apk/assinatura.jks --ks-key-alias vendas \
+            --ks-pass "pass:$SENHA_ASSINATURA" --key-pass "pass:$SENHA_ASSINATURA" \
+            --out Vendas.apk alinhado.apk
+          "$BT/apksigner" verify --print-certs Vendas.apk
+
+      - name: Publicar o APK em "Releases"
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: apk-${{ github.run_number }}
+          name: Aplicativo Android — versão 1.${{ github.run_number }}
+          files: Vendas.apk
+          make_latest: true
+          body: |
+            **Para instalar no celular:** abra esta página no celular, toque em **Vendas.apk**,
+            baixe e toque no arquivo para instalar. Se o Android pedir, permita "instalar apps desta fonte".
+
+            Para atualizar, instale a versão nova por cima da antiga: os dados continuam no celular.
+
+      - name: Guardar o APK também como artefato
+        uses: actions/upload-artifact@v7
+        with:
+          name: Vendas-apk
+          path: Vendas.apk
